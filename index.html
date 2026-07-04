@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina | Premium Image Gallery</title>
+    <meta name="description" content="Discover curated collection of stunning, high-resolution photography.">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons for a premium, consistent icon set -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar glass">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="ph-fill ph-aperture logo-icon"></i>
+                <span>Lumina</span>
+            </div>
+            
+            <div class="search-container">
+                <i class="ph ph-magnifying-glass search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search by title, category, or photographer..." aria-label="Search images">
+                <button id="clearSearch" class="clear-search-btn" aria-label="Clear search" style="display: none;">
+                    <i class="ph ph-x-circle"></i>
+                </button>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="icon-btn favorites-toggle" title="View Favorites" id="navFavoritesBtn">
+                    <i class="ph ph-heart"></i>
+                    <span class="badge" id="favoritesCount">0</span>
+                </button>
+                <!-- <button class="icon-btn theme-toggle" title="Toggle Theme" id="themeToggleBtn">
+                    <i class="ph ph-sun"></i>
+                </button> -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title animate-up">Discover the <span class="text-gradient">Extraordinary</span></h1>
+            <p class="hero-subtitle animate-up delay-1">Explore our curated collection of stunning, high-resolution photography from around the globe.</p>
+        </div>
+        <div class="scroll-indicator animate-fade-in delay-2">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span>Scroll to explore</span>
+        </div>
+    </header>
+
+    <main>
+        <!-- Filter Categories -->
+        <section class="categories-section sticky-glass" id="filterSection">
+            <div class="categories-container" id="categoriesFilter">
+                <!-- Categories will be injected here via JS -->
+            </div>
+        </section>
+
+        <!-- Gallery Grid -->
+        <section class="gallery-section">
+            <div class="gallery-container" id="galleryContainer">
+                <!-- Image cards will be injected here via JS -->
+            </div>
+            
+            <!-- Empty State for Search/Filter -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <i class="ph-light ph-image-broken"></i>
+                <h3>No images found</h3>
+                <p>Try adjusting your search or filter criteria.</p>
+                <button class="btn btn-primary" id="resetFiltersBtn">Reset Filters</button>
+            </div>
+            
+            <!-- Loading Indicator for Infinite Scroll (Simulated) -->
+            <div class="loading-indicator" id="loadingIndicator">
+                <div class="spinner"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <div class="lightbox-overlay" id="lightboxOverlay"></div>
+        
+        <button class="lightbox-close icon-btn glass-btn" aria-label="Close lightbox"><i class="ph ph-x"></i></button>
+        
+        <div class="lightbox-layout">
+            <!-- Image Viewer Area -->
+            <div class="lightbox-viewer">
+                <button class="lightbox-nav prev icon-btn glass-btn" aria-label="Previous image"><i class="ph ph-caret-left"></i></button>
+                
+                <div class="lightbox-image-wrapper">
+                    <div class="lightbox-loader spinner" id="lightboxLoader"></div>
+                    <img src="" alt="" class="lightbox-img" id="lightboxImg">
+                </div>
+                
+                <button class="lightbox-nav next icon-btn glass-btn" aria-label="Next image"><i class="ph ph-caret-right"></i></button>
+            </div>
+            
+            <!-- Image Details Sidebar -->
+            <aside class="lightbox-sidebar glass-panel">
+                <div class="sidebar-header">
+                    <h2 id="lbTitle" class="lb-title">Image Title</h2>
+                    <div class="lb-meta-tags">
+                        <span id="lbCategory" class="tag">Category</span>
+                        <span class="views" title="Views"><i class="ph ph-eye"></i> <span id="lbViews">0</span></span>
+                    </div>
+                </div>
+                
+                <div class="sidebar-scrollable">
+                    <div class="lb-photographer">
+                        <div class="avatar"><i class="ph-fill ph-user"></i></div>
+                        <div class="info">
+                            <span class="label">Photographer</span>
+                            <strong id="lbPhotographer">Name</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="lb-description-container">
+                        <p id="lbDescription" class="lb-description">Description goes here.</p>
+                    </div>
+                    
+                    <div class="lb-specs">
+                        <h3 class="specs-title">Details</h3>
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <i class="ph ph-camera"></i>
+                                <div>
+                                    <span class="label">Camera</span>
+                                    <span class="value" id="lbCamera">N/A</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="ph ph-aperture"></i>
+                                <div>
+                                    <span class="label">Lens</span>
+                                    <span class="value" id="lbLens">N/A</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="ph ph-frame-corners"></i>
+                                <div>
+                                    <span class="label">Resolution</span>
+                                    <span class="value" id="lbResolution">4K</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="ph ph-calendar-blank"></i>
+                                <div>
+                                    <span class="label">Date</span>
+                                    <span class="value" id="lbDate">N/A</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar-footer">
+                    <div class="action-buttons">
+                        <button class="btn btn-icon glass-btn like-btn" id="lbFavoriteBtn" title="Add to Favorites" aria-label="Like">
+                            <i class="ph ph-heart"></i>
+                        </button>
+                        <button class="btn btn-icon glass-btn" id="lbShareBtn" title="Share" aria-label="Share">
+                            <i class="ph ph-share-network"></i>
+                        </button>
+                        <button class="btn btn-primary download-btn" id="lbDownloadBtn">
+                            <i class="ph ph-download-simple"></i> Download
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Back to top button -->
+    <button class="back-to-top glass-btn" id="backToTop" aria-label="Back to top">
+        <i class="ph ph-arrow-up"></i>
+    </button>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
